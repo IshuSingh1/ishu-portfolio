@@ -1,13 +1,112 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ==========================================================================
+   FIVE LIVING WORKS — CONTEMPORARY EXHIBITION DESIGN TOKENS
+   Two gallery environments:
+     1. Nocturne (Default) — velvety obsidian exhibition room + halogen warmth
+     2. Daylight           — warm sunlit Venetian plaster gallery wall
+   ========================================================================== */
+
+:root {
+  --font-exhibit: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Nocturne Gallery (Default — Zero purple, pure museum obsidian + gold leaf) */
+  --wall-bg: #0A0B0D;
+  --wall-surface: #121418;
+  --wall-recess: #07080A;
+
+  --ink: #F2ECE1;
+  --ink-soft: rgba(242, 236, 225, 0.72);
+  --ink-muted: rgba(242, 236, 225, 0.44);
+
+  --gold: #D5A65A;
+  --cobalt: #58A2E6;
+  --crimson: #C94957;
+
+  --hairline: rgba(242, 236, 225, 0.14);
+  --hairline-strong: rgba(242, 236, 225, 0.30);
+
+  --artwork-shadow: 0 38px 90px -22px rgba(0, 0, 0, 0.85), 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+  --drawer-bg: #111317;
+  --drawer-border: rgba(242, 236, 225, 0.14);
+  --drawer-recess: #0A0B0E;
+
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+[data-lighting='daylight'] {
+  /* Daylight Plaster Gallery */
+  --wall-bg: #EDE7DC;
+  --wall-surface: #F6F2EA;
+  --wall-recess: #E2DACB;
+
+  --ink: #15161A;
+  --ink-soft: rgba(21, 22, 26, 0.72);
+  --ink-muted: rgba(21, 22, 26, 0.48);
+
+  --gold: #9E6B1E;
+  --cobalt: #1A5A9A;
+  --crimson: #861B2B;
+
+  --hairline: rgba(21, 22, 26, 0.14);
+  --hairline-strong: rgba(21, 22, 26, 0.30);
+
+  --artwork-shadow: 0 34px 76px -22px rgba(32, 26, 18, 0.28), 0 10px 26px -10px rgba(32, 26, 18, 0.16);
+  --drawer-bg: #F6F2EA;
+  --drawer-border: rgba(21, 22, 26, 0.14);
+  --drawer-recess: #EAE3D6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--wall-bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.65s var(--ease-gallery), color 0.5s ease;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

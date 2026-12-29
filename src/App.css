@@ -1,348 +1,1473 @@
-:root {
-  /* COLORS: Readable Dark Slate text for Light Backgrounds */
-  --text-primary: #1e293b;   
-  --text-secondary: #475569; 
-  --accent-color: #2563eb;   /* Strong Blue */
-  
-  /* THEME: White Frosted Glass */
-  --card-bg: rgba(255, 255, 255, 0.4); 
-  --font-main: 'Inter', sans-serif;
+/* ==========================================================================
+   FIVE LIVING WORKS — CONTEMPORARY GALLERY EXHIBITION STYLES
+   Zero rounded UI cards. Pure light, plaster, canvas, sculpture, and space.
+   ========================================================================== */
+
+.gallery-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--wall-bg);
+  color: var(--ink);
+  transition: background-color 0.65s var(--ease-gallery), color 0.5s ease;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Tactile plaster / gallery grain overlay */
+.gallery-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
 }
 
-body {
-  color: var(--text-primary);
-  font-family: var(--font-main);
-  line-height: 1.6;
-  overflow-x: hidden;
+/* Ambient architectural gallery wall light wash */
+.gallery-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 62% at 32% 48%, rgba(213, 166, 90, 0.085) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 52% at 84% 20%, rgba(88, 162, 230, 0.055) 0%, transparent 72%);
+  transition: opacity 0.6s ease;
 }
 
-/* --- 1. YOUR ORIGINAL ANIMATED GRADIENT --- */
-.gradient-background {
+[data-lighting='daylight'] .gallery-atmosphere {
+  background:
+    radial-gradient(ellipse 60% 56% at 24% 16%, rgba(255, 252, 244, 0.72) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 48% at 82% 88%, rgba(168, 118, 42, 0.09) 0%, transparent 72%);
+}
+
+/* Full-bleed live interactive generative painting canvas */
+.exhibition-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   WHISPER-THIN GALLERY TOP CHROME (ZERO NAV BAR CLUTTER)
+   ========================================================================== */
+
+.gallery-header {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  background: linear-gradient(-45deg, #a1c4fd, #c2e9fb, #fdeff9, #ffecd2, #fbc2eb, #a6c1ee);
-  background-size: 400% 400%;
-  animation: gradient 30s ease infinite;
-}
-
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* --- 2. LAYOUT --- */
-.App {
+  right: 0;
+  z-index: 50;
+  padding: 24px clamp(20px, 4vw, 56px);
   display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-.main-content {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 100px;
-  padding-bottom: 100px;
-}
-
-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Headings */
-h1, h2, h3 {
-  color: #0f172a; 
-}
-
-h2 {
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
-  
-  border-bottom: 4px solid transparent;
-  border-image: linear-gradient(to right, #2563eb, #a1c4fd, #fbc2eb);
-  border-image-slice: 1;
-  
-  padding-bottom: 0.5rem;
-  display: inline-block;
-}
-
-/* --- 3. GLASS CARDS (White/Frosted) --- */
-.glass-card {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 20px;
-  padding: 2.5rem;
-  width: 100%;
-  max-width: 900px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-}
-
-/* --- 4. INTRO SECTION (The Hero) --- */
-.intro-container {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  min-height: 85vh;
-  padding: 0 5%;
-  position: relative;
+  align-items: center;
+  gap: 16px;
 }
 
-.intro-text {
-  flex: 1;
-  text-align: left;
-  z-index: 2;
-}
-
-.greeting {
-  font-size: 1.5rem;
-  color: var(--accent-color);
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-}
-
-.name-title {
-  font-size: 4.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-  color: #1e293b;
-}
-
-.role-title {
-  font-size: 1.8rem;
-  color: var(--accent-color);
-  font-family: monospace;
-  font-weight: bold;
-}
-
-.intro-subtitle {
-  margin-top: 1.5rem;
-  font-size: 1.2rem;
-  color: #475569;
-  max-width: 550px;
-}
-
-.intro-buttons {
-  margin-top: 2.5rem;
+.gallery-wordmark {
   display: flex;
-  gap: 1rem;
+  align-items: baseline;
+  gap: 16px;
 }
 
-/* Buttons */
-.primary-btn {
-  padding: 14px 32px;
-  background-color: var(--accent-color);
-  color: white;
-  font-weight: bold;
-  border-radius: 8px;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-  transition: transform 0.2s;
+.wordmark-name {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.secondary-btn {
-  padding: 14px 32px;
-  border: 2px solid var(--accent-color);
-  color: var(--accent-color);
-  font-weight: bold;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: background 0.2s;
+.wordmark-edition {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
 }
 
-.primary-btn:hover {
-  transform: translateY(-2px);
-  background-color: #1d4ed8;
+.gallery-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
 
-.secondary-btn:hover {
-  background-color: rgba(37, 99, 235, 0.1);
+.hairline-action {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 4px 0;
+  white-space: nowrap;
+  transition: color 0.25s ease;
 }
 
-/* --- 5. CIRCULAR PROFILE IMAGE --- */
-.intro-image-wrapper {
-  flex: 1;
+.cv-label-short {
+  display: none;
+}
+
+.hairline-action::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease-gallery);
+}
+
+.hairline-action:hover,
+.hairline-action.is-active {
+  color: var(--ink);
+}
+
+.hairline-action:hover::after,
+.hairline-action.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   MAIN EXHIBITION STAGE — SINGLE MONUMENTAL ROOM AT A TIME
+   ========================================================================== */
+
+.exhibition-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 84px clamp(20px, 4.5vw, 64px) 92px;
+  display: flex;
+  align-items: center;
+}
+
+.room-spread {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(32px, 5.5vw, 88px);
+  align-items: center;
+  animation: roomReveal 0.68s var(--ease-gallery);
+}
+
+@keyframes roomReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Left Side: Monumental Unboxed Fine-Art Presence */
+.artwork-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.artwork-stack {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.artwork-layer {
+  grid-area: 1 / 1;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
+  opacity: 0;
+  transform: scale(0.975) translate3d(0, 10px, 0);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.62s var(--ease-gallery),
+    transform 0.72s var(--ease-gallery),
+    visibility 0s linear 0.62s;
 }
 
-.profile-img {
-  width: 380px;
-  height: 380px; /* Fixed height = width for perfect circle */
-  object-fit: cover; /* Ensures image fills the circle */
-  border-radius: 50%; /* THE CIRCLE */
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-  z-index: 2;
-  position: relative;
-  border: 4px solid rgba(255, 255, 255, 0.5); /* Nice white border */
+.artwork-layer.is-visible {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 0.62s var(--ease-gallery),
+    transform 0.72s var(--ease-gallery),
+    visibility 0s linear 0s;
 }
 
-/* The Blob behind the circle */
-.blob-background {
+.museum-frame {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  transition: transform 0.45s var(--ease-gallery);
+}
+
+.museum-frame.is-portrait {
+  max-width: 440px;
+}
+
+/* Whisper-thin antique brass offset architectural hairline behind artwork */
+.museum-frame::before {
+  content: '';
   position: absolute;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+  inset: -12px 12px 12px -12px;
+  border: 1px solid var(--gold);
+  opacity: 0.34;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease-gallery), opacity 0.4s ease;
+}
+
+.museum-frame:hover::before {
+  transform: translate3d(4px, -4px, 0);
+  opacity: 0.58;
+}
+
+.museum-plate-wrap {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--artwork-shadow);
+  background: #141518;
+}
+
+.museum-plate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-gallery);
+}
+
+.museum-frame.is-portrait .museum-plate-img {
+  aspect-ratio: 4 / 4.6;
+  object-position: center 14%;
+}
+
+.museum-frame.is-landscape .museum-plate-img {
+  aspect-ratio: 4 / 3;
+}
+
+.museum-frame.is-horizon .museum-plate-img {
+  aspect-ratio: 3 / 2;
+}
+
+.museum-frame:hover .museum-plate-img {
+  transform: scale(1.024);
+}
+
+.artwork-medium-note {
+  margin-top: 16px;
+  align-self: flex-start;
+  max-width: 560px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.artwork-medium-note span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.artwork-zone.is-portrait-zone .artwork-medium-note {
+  max-width: 440px;
+  align-self: center;
+}
+
+/* ==========================================================================
+   ROOM IV — FLOATING MONUMENTAL 3D SCULPTURAL RUBIK'S MONOLITH
+   ========================================================================== */
+
+.sculpture-cube-stage {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 410px;
+  perspective: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.sculpture-cube-stage:active {
+  cursor: grabbing;
+}
+
+.sculpture-floor-glow {
+  position: absolute;
+  bottom: 26px;
+  width: 240px;
+  height: 36px;
   border-radius: 50%;
-  z-index: 1;
-  animation: pulse-glow 4s infinite alternate;
+  background: radial-gradient(ellipse at center, rgba(213, 166, 90, 0.24) 0%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
 }
 
-@keyframes pulse-glow {
-  0% { transform: scale(0.95); opacity: 0.6; }
-  100% { transform: scale(1.05); opacity: 0.9; }
+[data-lighting='daylight'] .sculpture-floor-glow {
+  background: radial-gradient(ellipse at center, rgba(21, 22, 26, 0.22) 0%, transparent 72%);
 }
 
-/* --- 6. JOB & SKILLS STYLING --- */
-.experience-list {
+.sculpture-cube {
+  --sc-size: 204px;
+  --sc-half: 102px;
+  position: relative;
+  width: var(--sc-size);
+  height: var(--sc-size);
+  transform-style: preserve-3d;
+}
+
+.sculpture-cube.is-gliding {
+  transition: transform 0.45s var(--ease-gallery);
+}
+
+.sc-face {
+  position: absolute;
+  inset: 0;
+  background: #0D0E11;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  backface-visibility: visible;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.sc-tile {
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.32),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.36);
+  transition: background-color 0.28s ease;
+}
+
+.sc-face.sc-front  { transform: rotateY(0deg) translateZ(var(--sc-half)); }
+.sc-face.sc-right  { transform: rotateY(90deg) translateZ(var(--sc-half)); }
+.sc-face.sc-back   { transform: rotateY(180deg) translateZ(var(--sc-half)); }
+.sc-face.sc-left   { transform: rotateY(-90deg) translateZ(var(--sc-half)); }
+.sc-face.sc-top    { transform: rotateX(90deg) translateZ(var(--sc-half)); }
+.sc-face.sc-bottom { transform: rotateX(-90deg) translateZ(var(--sc-half)); }
+
+/* ==========================================================================
+   RIGHT SIDE: CURATORIAL WALL PLAQUE & MONUMENTAL EXHIBITION TYPOGRAPHY
+   ========================================================================== */
+
+.curatorial-wall {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  width: 100%;
-  align-items: center;
+  gap: 24px;
+  animation: roomReveal 0.62s var(--ease-gallery);
 }
 
-.job-header {
+.room-catalogue {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.exhibit-title {
+  font-family: var(--font-exhibit);
+  font-size: clamp(3.3rem, 5.8vw, 5.6rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.exhibit-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.exhibit-title.accent-crimson em {
+  color: var(--crimson);
+}
+
+.exhibit-title.accent-cobalt em {
+  color: var(--cobalt);
+}
+
+.exhibit-statement {
+  font-size: 1.03rem;
+  font-weight: 300;
+  line-height: 1.66;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+/* Pure Typographic Hairline Figures — Zero Card Borders */
+.exhibit-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.figure-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.figure-value {
+  font-family: var(--font-exhibit);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.figure-label {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Sculptural Interactive Controls Directly on the Gallery Wall */
+.exhibit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+}
+
+.gallery-cta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1.5px solid var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.25s ease, gap 0.25s var(--ease-gallery), border-color 0.25s ease;
+}
+
+.gallery-cta-line:hover {
+  color: var(--gold);
+  gap: 14px;
+}
+
+.gallery-subtle-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-subtle-line:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Brass Balance Toggle for Room II (Manual 14d <-> Agentic 9.5d) */
+.loom-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.loom-mode-btn {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.loom-mode-btn.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.loom-divider {
+  width: 24px;
+  height: 1px;
+  background: var(--hairline-strong);
+}
+
+.cube-state-whisper {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   BOTTOM EXHIBITION FLOOR GUIDE (WHISPER HAIRLINE NAVIGATION)
+   ========================================================================== */
+
+.floor-guide {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 18px clamp(20px, 4vw, 56px) 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--wall-bg) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.floor-rooms {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding-bottom: 1rem;
+  gap: clamp(14px, 2.8vw, 38px);
 }
 
-.job-logo {
-  width: 60px;
-  height: 60px;
-  background: white;
-  border-radius: 12px;
-  padding: 5px;
-  object-fit: contain;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+.floor-room-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: color 0.25s ease;
 }
 
-.job-info h3 {
-  font-size: 1.4rem;
-  color: var(--accent-color);
-  margin-bottom: 0.2rem;
-}
-
-.job-role {
-  font-weight: 700;
-  font-size: 1.1rem;
-  display: block;
-}
-
-.job-meta {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
+.floor-room-btn .roman {
+  font-family: var(--font-exhibit);
+  font-size: 0.96rem;
   font-style: italic;
 }
 
-.job-details {
-  padding-left: 1.2rem;
-  color: #334155;
+.floor-room-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-gallery);
 }
 
-.skills-grid {
+.floor-room-btn:hover,
+.floor-room-btn.is-active {
+  color: var(--ink);
+}
+
+.floor-room-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.floor-arrows {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.floor-arrow-btn {
+  padding: 4px 8px;
+  color: var(--ink-soft);
+  border: 1px solid var(--hairline);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.floor-arrow-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.floor-arrow-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   CURATOR'S NOTES & ARCHIVE CV SLIDE-OVER DRAWERS
+   ========================================================================== */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(6, 7, 9, 0.62);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.inspector-drawer {
+  width: min(540px, 100vw);
+  height: 100%;
+  background: var(--drawer-bg);
+  color: var(--ink);
+  border-left: 1px solid var(--drawer-border);
+  padding: 32px 32px 42px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: slideInRight 0.36s var(--ease-gallery);
+}
+
+.cv-drawer {
+  width: min(720px, 100vw);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(36px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--drawer-border);
+}
+
+.drawer-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.drawer-title {
+  font-family: var(--font-exhibit);
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.drawer-subtitle {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.drawer-close-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--drawer-border);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.drawer-close-btn:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.drawer-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--drawer-border);
+}
+
+.drawer-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--drawer-border);
+  border-bottom: 1px solid var(--drawer-border);
+}
+
+.drawer-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.drawer-stat-val {
+  font-family: var(--font-exhibit);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.drawer-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.drawer-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
-.skill-pill {
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  color: #334155;
-  padding: 10px 24px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-weight: 600;
+.drawer-bullets li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--ink-soft);
 }
 
-.skill-pill:hover, .skill-pill.active {
-  background: var(--accent-color);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-}
-
-.skill-desc-box {
-  margin-top: 2rem;
-  text-align: center;
-  min-height: 4rem;
-  padding: 1.5rem;
-  background: rgba(255,255,255,0.6);
-  border-radius: 12px;
-}
-
-/* Scroll Indicator */
-.scroll-indicator {
+.drawer-bullets li::before {
+  content: '';
   position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #64748b;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drawer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border: 1px solid var(--drawer-border);
+  color: var(--ink-soft);
+}
+
+.drawer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: fit-content;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.drawer-cta:hover {
+  background: var(--gold);
+  color: #0A0B0D;
+}
+
+.cv-role-block {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--drawer-border);
+}
+
+.cv-role-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cv-company {
+  font-family: var(--font-exhibit);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.cv-dates {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.cv-role-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cv-skill-row {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 0.85rem;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--drawer-border);
+}
+
+.cv-skill-key {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   RESPONSIVE GALLERY ADAPTATION (TABLET & MOBILE)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .gallery-root {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: clip;
+  }
+
+  .gallery-header {
+    background: color-mix(in srgb, var(--wall-bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
+    padding: 14px 18px;
+  }
+
+  .wordmark-edition {
+    display: none;
+  }
+
+  .exhibition-stage {
+    height: auto;
+    min-height: calc(100vh - 64px);
+    padding: 82px 20px 104px;
+    align-items: flex-start;
+  }
+
+  .room-spread {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .museum-frame.is-portrait {
+    max-width: 310px;
+  }
+
+  .sculpture-cube-stage {
+    height: 300px;
+  }
+
+  .sculpture-cube {
+    --sc-size: 156px;
+    --sc-half: 78px;
+  }
+
+  .floor-guide {
+    padding: 12px 16px 14px;
+  }
+
+  .floor-room-btn .room-name-text {
+    display: none;
+  }
+
+  .floor-rooms {
+    gap: 20px;
+  }
+
+  .scroll-whisper {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .cv-label-full {
+    display: none;
+  }
+
+  .cv-label-short {
+    display: inline;
+  }
+
+  .gallery-top-actions {
+    gap: 14px;
+  }
+
+  .exhibit-figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .figure-value {
+    font-size: 1.25rem;
+  }
+
+  .drawer-stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-skill-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   OVERNIGHT CURATORIAL UPGRADES — CURTAIN, MUSEUM CURSOR, GLAZING SHEEN,
+   SIGNATURE FLOURISH, LOOM BRASS PINS, FLOOR PLAN & INTERACTIVE DOSSIER
+   ========================================================================== */
+
+/* Museum Opening Veil */
+.gallery-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: #090A0C;
+  color: #F2ECE1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.72s var(--ease-gallery), visibility 0.72s ease;
+}
+
+.gallery-curtain.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.curtain-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   text-align: center;
-  animation: bounce 2s infinite;
-  font-weight: 600;
 }
 
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
-  40% {transform: translateY(-10px) translateX(-50%);}
-  60% {transform: translateY(-5px) translateX(-50%);}
+.curtain-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  color: #D5A65A;
 }
 
-/* Cursor Blink for Typewriter */
-.cursor {
-  animation: blink 1s step-end infinite;
+.curtain-title {
+  font-family: var(--font-exhibit);
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-weight: 300;
+  line-height: 1;
 }
-@keyframes blink { 50% { opacity: 0; } }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .intro-container {
-    flex-direction: column-reverse;
-    justify-content: center;
-    text-align: center;
-    padding-top: 60px;
+.curtain-title em {
+  font-style: italic;
+  color: #D5A65A;
+}
+
+.curtain-rule {
+  width: 140px;
+  height: 1px;
+  background: #D5A65A;
+  transform-origin: left center;
+  animation: curtainLine 0.85s var(--ease-gallery) forwards;
+}
+
+@keyframes curtainLine {
+  from { transform: scaleX(0); opacity: 0.3; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.curtain-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 236, 225, 0.54);
+}
+
+/* Custom Whisper Antique-Gold Museum Cursor */
+.museum-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 500;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.25s var(--ease-gallery), height 0.25s var(--ease-gallery),
+    margin 0.25s var(--ease-gallery), opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.museum-cursor-ring.is-visible {
+  opacity: 0.68;
+}
+
+.museum-cursor-ring.has-label {
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  opacity: 0.92;
+  background: color-mix(in srgb, var(--wall-bg) 56%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.museum-cursor-label {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.museum-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 501;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  margin-top: -1.5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.museum-cursor-dot.is-visible {
+  opacity: 0.9;
+}
+
+@media (pointer: coarse), (max-width: 980px) {
+  .museum-cursor-ring,
+  .museum-cursor-dot {
+    display: none;
   }
-  .intro-text {
-    text-align: center;
-    margin-top: 3rem;
+}
+
+/* Museum Glass Glazing Specular Sheen across Framed Artworks */
+.museum-glazing-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 260px at var(--gx, 50%) var(--gy, 35%),
+    rgba(255, 244, 218, 0.14) 0%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.4s ease;
+}
+
+/* Room I Signature Flourish */
+.room1-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.signature-svg {
+  width: 112px;
+  height: 30px;
+  color: var(--gold);
+  opacity: 0.82;
+}
+
+.signature-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: drawSignature 2.1s var(--ease-gallery) 0.45s forwards;
+}
+
+@keyframes drawSignature {
+  to {
+    stroke-dashoffset: 0;
   }
-  .intro-buttons {
-    justify-content: center;
+}
+
+/* Room II — 4 Interactive Brass Harmonic Agent Pins */
+.loom-pins-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loom-pins-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+
+.loom-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 4px 0;
+  transition: color 0.22s ease;
+}
+
+.loom-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: transparent;
+  transition: background-color 0.22s ease, transform 0.25s var(--ease-gallery);
+}
+
+.loom-pin-btn:hover,
+.loom-pin-btn.is-selected {
+  color: var(--ink);
+}
+
+.loom-pin-btn.is-selected .loom-pin-dot {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.loom-pin-whisper {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  line-height: 1.55;
+  color: var(--gold);
+  min-height: 2.2em;
+  max-width: 52ch;
+}
+
+/* Room V Interactive Ishion & Quick Composer inside Curatorial Drawer */
+.drawer-interactive-block {
+  padding-top: 16px;
+  border-top: 1px solid var(--drawer-border);
+}
+
+.drawer-mini-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drawer-mini-lane {
+  background: var(--drawer-recess);
+  border: 1px solid var(--drawer-border);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 108px;
+}
+
+.drawer-mini-lane-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--drawer-border);
+}
+
+.drawer-mini-card {
+  text-align: left;
+  padding: 6px 7px;
+  background: var(--drawer-bg);
+  border: 1px solid var(--drawer-border);
+  font-size: 0.72rem;
+  line-height: 1.32;
+  color: var(--ink);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.drawer-mini-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.drawer-mini-empty {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 10px 0;
+}
+
+.drawer-topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drawer-topic-btn {
+  padding: 6px 11px;
+  border: 1px solid var(--drawer-border);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  transition: all 0.2s ease;
+}
+
+.drawer-topic-btn:hover,
+.drawer-topic-btn.is-active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* 5-Plate Exhibition Floor Plan Contact Sheet */
+.floorplan-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: color-mix(in srgb, var(--wall-bg) 94%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px clamp(18px, 4vw, 56px);
+  overflow-y: auto;
+  animation: fadeIn 0.28s ease;
+}
+
+.floorplan-shell {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.floorplan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.floorplan-heading {
+  font-family: var(--font-exhibit);
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.floorplan-heading em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.floorplan-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.floorplan-plate {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+  transition: transform 0.32s var(--ease-gallery), border-color 0.25s ease;
+}
+
+.floorplan-plate:hover,
+.floorplan-plate.is-current {
+  transform: translateY(-4px);
+  border-bottom-color: var(--gold);
+}
+
+.floorplan-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--wall-surface);
+}
+
+.floorplan-plate.is-current .floorplan-media {
+  border-color: var(--gold);
+}
+
+.floorplan-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-gallery);
+}
+
+.floorplan-plate:hover .floorplan-media img {
+  transform: scale(1.04);
+}
+
+.floorplan-roman {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--font-exhibit);
+  font-style: italic;
+  font-size: 1.05rem;
+  padding: 2px 9px;
+  background: rgba(10, 11, 13, 0.78);
+  color: #D5A65A;
+}
+
+.floorplan-cube-preview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(88, 162, 230, 0.16), var(--wall-recess));
+}
+
+.fp-cube-grid {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 5px;
+  background: #0D0E11;
+  transform: rotate(-12deg) skewY(8deg);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+.floorplan-title {
+  font-family: var(--font-exhibit);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.floorplan-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.floorplan-metric {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 1060px) {
+  .floorplan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .profile-img {
-    width: 280px;
-    height: 280px;
+}
+
+@media (max-width: 640px) {
+  .floorplan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .name-title {
-    font-size: 3rem;
+
+  .drawer-mini-kanban {
+    grid-template-columns: 1fr;
   }
+
+  .drawer-mini-lane {
+    min-height: auto;
+  }
+}
+
+/* Prevent accidental text selection while painting gold ribbons in Room V */
+.gallery-root[data-cursor='PAINT'] {
+  user-select: none;
+  -webkit-user-select: none;
 }
